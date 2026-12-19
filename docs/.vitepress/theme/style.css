@@ -1,0 +1,428 @@
+:root {
+  /* 黑白银高级科技风设计 Token */
+  --bg-canvas: #fafafa;
+  --bg-pure: #ffffff;
+  --bg-silver-soft: #f1f2f4;
+  --border-silver: #e7e8eb;
+  --border-silver-bright: #bfc3ca;
+  --text-primary: #151515;
+  --text-secondary: #747780;
+  --silver-metallic: #bfc3ca;
+  --silver-deep: #858b95;
+  --black-accent: #111111;
+
+  /* 圆角层级系统 */
+  --radius-hero: 26px;
+  --radius-card: 22px;
+  --radius-sidebar: 20px;
+  --radius-search: 16px;
+  --radius-table: 16px;
+  --radius-logo: 16px;
+  --radius-btn: 14px;
+  --radius-badge: 14px;
+  --radius-pill: 999px;
+
+  /* 阴影与反光 */
+  --shadow-card: 0 2px 10px rgba(17, 17, 17, 0.03), 0 12px 30px rgba(17, 17, 17, 0.04);
+  --shadow-card-hover: 0 6px 18px rgba(17, 17, 17, 0.06), 0 20px 44px rgba(17, 17, 17, 0.08);
+  --shadow-glass: 0 8px 28px rgba(17, 17, 17, 0.08);
+
+  /* VitePress 变量映射 */
+  --vp-c-bg: #fafafa;
+  --vp-c-bg-alt: #f1f2f4;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f1f2f4;
+
+  --vp-c-text-1: #151515;
+  --vp-c-text-2: #4b4e57;
+  --vp-c-text-3: #747780;
+
+  --vp-c-brand-1: #111111;
+  --vp-c-brand-2: #33363d;
+  --vp-c-brand-3: #151515;
+  --vp-c-brand-soft: #f1f2f4;
+
+  --vp-c-border: #e7e8eb;
+  --vp-c-divider: #e7e8eb;
+  --vp-c-gutter: #e7e8eb;
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --vp-layout-max-width: 1380px;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+/* 隐藏默认 VPNav，使用完全可控的 CustomNavbar */
+.VPNav {
+  display: none !important;
+}
+
+.VPContent {
+  padding-top: 64px !important;
+}
+
+.VPNavBar .VPNavBarTitle .title {
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.VPNavBar .VPNavBarTitle .logo {
+  border-radius: 10px;
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuGroup .button:hover,
+.VPNavBarMenuLink.active {
+  background-color: var(--bg-silver-soft) !important;
+  color: var(--black-accent) !important;
+}
+
+/* 导航下拉圆角浮层 */
+.VPMenu {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-silver) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(16px) !important;
+  box-shadow: var(--shadow-glass) !important;
+  padding: 6px !important;
+}
+
+.VPMenu .VPMenuLink .link {
+  border-radius: 10px !important;
+  transition: background-color 0.15s ease;
+}
+
+.VPMenu .VPMenuLink .link:hover {
+  background: var(--bg-silver-soft) !important;
+  color: var(--black-accent) !important;
+}
+
+/* 移动端导航抽屉圆角化 */
+.VPNavScreen {
+  background-color: rgba(250, 250, 250, 0.98) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* 文章页与长文双栏阅读系统同步升级 */
+.VPDoc .container {
+  max-width: 1340px !important;
+}
+
+.VPDoc .aside-container {
+  border-left: none !important;
+}
+
+.VPDocOutlineItem .outline-link {
+  border-radius: 999px;
+  padding: 3px 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.VPDocOutlineItem .outline-link.active {
+  background: var(--bg-silver-soft);
+  color: var(--black-accent);
+  font-weight: 600;
+}
+
+.vp-doc h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 0.9rem;
+}
+
+.vp-doc h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-silver);
+  padding-top: 1.35rem;
+  margin-top: 2.1rem;
+}
+
+.vp-doc h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: #363840;
+  line-height: 1.78;
+  font-size: 15.5px;
+}
+
+.vp-doc a {
+  color: var(--black-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--silver-metallic);
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: var(--black-accent);
+}
+
+.vp-doc blockquote {
+  background: var(--bg-silver-soft);
+  border-left: 3px solid var(--black-accent);
+  border-radius: 0 16px 16px 0;
+  padding: 12px 16px;
+  color: var(--text-primary);
+}
+
+.vp-doc div[class*="language-"],
+.vp-doc pre {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-silver);
+}
+
+.vp-doc .custom-block {
+  border-radius: 18px !important;
+  border: 1px solid var(--border-silver);
+  background: var(--bg-pure);
+}
+
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  border: 1px solid var(--border-silver);
+  border-radius: var(--radius-table);
+  background: var(--bg-pure);
+}
+
+.vp-doc th {
+  background: var(--bg-silver-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border-bottom: 1px solid var(--border-silver);
+  border-right: 1px solid var(--border-silver);
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  border-right: none;
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: none;
+}
+
+.VPSidebar {
+  background-color: var(--bg-canvas) !important;
+  border-right: 1px solid var(--border-silver) !important;
+}
+
+.VPSidebarItem .link {
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--bg-silver-soft);
+  color: var(--black-accent) !important;
+  font-weight: 600;
+}
+
+/* 共享容器与黑白银徽章/按钮系统 */
+.top-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.badge-black {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-badge);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--black-accent);
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.badge-silver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-silver-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--border-silver);
+}
+
+.badge-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--bg-pure);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-silver);
+}
+
+/* 黑色渐变至深银主按钮 + 金属扫光 */
+.btn-metal {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-btn);
+  background: linear-gradient(135deg, #111111 0%, #2a2d34 65%, #3d424d 100%);
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-metal::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-metal:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  border-color: var(--silver-metallic);
+}
+
+.btn-metal:hover::after {
+  left: 140%;
+}
+
+.btn-metal:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+/* 白底银边次按钮 */
+.btn-silver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-btn);
+  background: var(--bg-pure);
+  color: var(--text-primary) !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none !important;
+  border: 1px solid var(--border-silver);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.03);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-silver:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-silver-bright);
+  background: var(--bg-silver-soft);
+}
+
+.btn-silver:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+/* 入场微动效 */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes silverOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -14px, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-container {
+    padding: 0 14px;
+  }
+  .vp-doc h1 {
+    font-size: 1.5rem;
+  }
+  .btn-metal,
+  .btn-silver {
+    height: 42px;
+  }
+}
