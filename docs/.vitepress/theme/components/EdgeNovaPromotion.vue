@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { BRANDS } from '../../data/brands';
+import { BRANDS, applyRandomAffiliateHref } from '../../data/brands';
 
 const props = withDefaults(
   defineProps<{
@@ -41,6 +41,8 @@ const edgeNova = computed(() => BRANDS[0]);
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           class="btn-metal"
+          @click="applyRandomAffiliateHref($event, edgeNova)"
+          @auxclick="applyRandomAffiliateHref($event, edgeNova)"
         >
           访问官方入口 ↗
         </a>
@@ -76,6 +78,8 @@ const edgeNova = computed(() => BRANDS[0]);
         target="_blank"
         rel="noopener noreferrer nofollow sponsored"
         class="btn-metal enp-btn-sm"
+        @click="applyRandomAffiliateHref($event, edgeNova)"
+        @auxclick="applyRandomAffiliateHref($event, edgeNova)"
       >
         访问官方入口 ↗
       </a>
@@ -88,7 +92,7 @@ const edgeNova = computed(() => BRANDS[0]);
     <span class="enp-inline-text">
       如需查看全站唯一主推品牌 <strong>{{ edgeNova.name }}</strong> 的 10 档官方公开套餐与 8 折码 <code>xk808</code> 核验明细，可前往
       <a :href="edgeNova.detailUrl">品牌详情页</a> 或
-      <a :href="edgeNova.affiliateUrl" target="_blank" rel="noopener noreferrer nofollow sponsored">访问官方入口 ↗</a>。
+      <a :href="edgeNova.affiliateUrl" target="_blank" rel="noopener noreferrer nofollow sponsored" @click="applyRandomAffiliateHref($event, edgeNova)" @auxclick="applyRandomAffiliateHref($event, edgeNova)">访问官方入口 ↗</a>。
     </span>
   </div>
 </template>

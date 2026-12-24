@@ -23,6 +23,7 @@ export interface BrandProfile {
   positioning: string;
   officialPortal: string;
   affiliateUrl: string;
+  affiliateUrls?: string[];
   domain: string;
   couponCode: string;
   startingMonthlyPrice: number | null;
@@ -65,8 +66,13 @@ export const BRANDS: BrandProfile[] = [
       '边缘节点（EdgeNova）定位高端全线 IPLC 专线代理订阅服务，全站唯一主推展示位。提供 200+ 全球节点、全节点统一 1x 流量倍率且不限同时在线设备数，官方后台公开 10 档套餐（含 ¥15/50GB 体验月付、¥23.5/120GB 标准月付、¥89 限时年付以及 ¥168/200GB 与 ¥299/450GB 永久不限时流量包），兼顾晚高峰稳定性、4K 流媒体与 ChatGPT 等 AI 服务访问，结账可使用 8 折优惠码 xk808。',
     positioning: '全站唯一主推｜全线 IPLC 专线 · 1x 倍率 · 不限设备数',
     officialPortal: 'https://7m1rdjbx.lonka.click',
-    affiliateUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
-    domain: '7m1rdjbx.lonka.click（线路检测入口：cristyc.edgenovaaff.cc）',
+    affiliateUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    affiliateUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
+    domain: '7m1rdjbx.lonka.click（线路检测入口：vip01 / vip02 / vip03.edgenovaaff.cc）',
     couponCode: 'xk808（8 折优惠码）',
     startingMonthlyPrice: 15,
     startingPriceNote: '体验月付 ¥15/50GB 起；标准主力月付 ¥23.5/120GB（8 折码 xk808）',
@@ -693,4 +699,21 @@ export const BRANDS: BrandProfile[] = [
 
 export function getBrandBySlug(slug: string): BrandProfile | undefined {
   return BRANDS.find((b) => b.slug === slug);
+}
+
+export function pickAffiliateUrl(brand: BrandProfile): string {
+  const pool = brand.affiliateUrls;
+  if (pool && pool.length > 0) {
+    const idx = Math.floor(Math.random() * pool.length);
+    return pool[idx];
+  }
+  return brand.affiliateUrl;
+}
+
+export function applyRandomAffiliateHref(event: MouseEvent, brand: BrandProfile): void {
+  if (!brand.affiliateUrls || brand.affiliateUrls.length === 0) return;
+  const target = event.currentTarget as HTMLAnchorElement | null;
+  if (target) {
+    target.href = pickAffiliateUrl(brand);
+  }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import type { BrandProfile } from '../../data/brands';
+import { applyRandomAffiliateHref, type BrandProfile } from '../../data/brands';
 
 const props = defineProps<{
   brand: BrandProfile;
@@ -167,6 +167,8 @@ const shortRefund = computed(() => {
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           class="btn-metal bc-btn-main"
+          @click="applyRandomAffiliateHref($event, brand)"
+          @auxclick="applyRandomAffiliateHref($event, brand)"
         >
           前往官网 ↗
         </a>

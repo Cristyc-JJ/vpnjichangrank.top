@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BRANDS } from '../../data/brands';
+import { BRANDS, applyRandomAffiliateHref } from '../../data/brands';
 </script>
 
 <template>
@@ -22,6 +22,8 @@ import { BRANDS } from '../../data/brands';
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           class="btn-metal sb-btn"
+          @click="applyRandomAffiliateHref($event, BRANDS[0])"
+          @auxclick="applyRandomAffiliateHref($event, BRANDS[0])"
         >
           前往官网 ↗
         </a>

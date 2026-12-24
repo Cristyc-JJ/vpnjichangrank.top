@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { getBrandBySlug } from '../../data/brands';
+import { applyRandomAffiliateHref, getBrandBySlug } from '../../data/brands';
 
 const props = defineProps<{ slug: string }>();
 const brand = computed(() => getBrandBySlug(props.slug));
@@ -30,6 +30,8 @@ const brand = computed(() => getBrandBySlug(props.slug));
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           class="btn-metal"
+          @click="applyRandomAffiliateHref($event, brand)"
+          @auxclick="applyRandomAffiliateHref($event, brand)"
         >
           前往官网 ↗
         </a>
@@ -47,7 +49,18 @@ const brand = computed(() => getBrandBySlug(props.slug));
         <tr><th>官方 Logo 来源</th><td>{{ brand.logoSource }}</td></tr>
         <tr><th>官网与可用域名</th><td><code>{{ brand.domain }}</code></td></tr>
         <tr><th>官方门户入口</th><td><a :href="brand.officialPortal" target="_blank" rel="noopener noreferrer nofollow">{{ brand.officialPortal }}</a></td></tr>
-        <tr><th>推广注册入口</th><td><a :href="brand.affiliateUrl" target="_blank" rel="noopener noreferrer nofollow sponsored">{{ brand.affiliateUrl }}</a></td></tr>
+        <tr>
+          <th>推广注册入口</th>
+          <td>
+            <template v-if="brand.affiliateUrls && brand.affiliateUrls.length">
+              <div v-for="(url, idx) in brand.affiliateUrls" :key="url" style="margin-bottom: 4px;">
+                <a :href="url" target="_blank" rel="noopener noreferrer nofollow sponsored">{{ url }}</a>
+                <span v-if="idx === brand.affiliateUrls.length - 1" style="font-size: 12px; color: var(--text-secondary);">（按钮点击随机分流）</span>
+              </div>
+            </template>
+            <a v-else :href="brand.affiliateUrl" target="_blank" rel="noopener noreferrer nofollow sponsored">{{ brand.affiliateUrl }}</a>
+          </td>
+        </tr>
         <tr><th>专享优惠码</th><td><strong>{{ brand.couponCode }}</strong></td></tr>
         <tr><th>每月流量与刷新规则</th><td>{{ brand.trafficResetRule }}</td></tr>
         <tr><th>流量倍率</th><td>{{ brand.trafficMultiplier }}</td></tr>

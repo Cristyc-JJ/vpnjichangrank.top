@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { BRANDS, type BrandProfile } from '../../data/brands';
+import { BRANDS, applyRandomAffiliateHref, type BrandProfile } from '../../data/brands';
 
 const selectedSlugs = ref<string[]>(['edgenova', 'sujie', 'kuaili', 'kexinyun']);
 
@@ -126,6 +126,8 @@ function getEntryPlan(b: BrandProfile) {
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
                   class="btn-metal ct-btn"
+                  @click="applyRandomAffiliateHref($event, b)"
+                  @auxclick="applyRandomAffiliateHref($event, b)"
                 >
                   前往官网 ↗
                 </a>
