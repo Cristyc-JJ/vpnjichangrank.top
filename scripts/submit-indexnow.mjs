@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const HOST = 'vpnjichangrank.top';
-const KEY = '5a9d3e21220440169796574a43993cff';
+const KEY = '803ac43f59244be69b68d88f331e7d2c';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_LOCAL = path.resolve('docs/.vitepress/dist/sitemap.xml');
 const KEYWORD_MAP = path.resolve('data/keyword-intent-map.json');

@@ -9,7 +9,7 @@ description: 说明 vpnjichangrank.top 的搜索引擎抓取配置、独立 Inde
 
 本站已为 `https://vpnjichangrank.top/` 生成独立的 IndexNow Key，并将纯文本验证文件部署于站点根目录：
 
-- **Key 验证文件**：`https://vpnjichangrank.top/5a9d3e21220440169796574a43993cff.txt`
+- **Key 验证文件**：`https://vpnjichangrank.top/803ac43f59244be69b68d88f331e7d2c.txt`
 - **提交原则**：仅在站点正式部署上线后，针对新增、实质性内容更新或下线的正式 URL 提交通知，不针对测试地址或未上线页面执行全量重复提交。
 
 ## Google Search Console 接入步骤

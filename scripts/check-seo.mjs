@@ -57,7 +57,7 @@ for (const f of htmlFiles) {
 const hasSitemap = fs.existsSync(path.join(distDir, 'sitemap.xml'));
 const hasRobots = fs.existsSync(path.join(distDir, 'robots.txt'));
 const hasRss = fs.existsSync(path.join(distDir, 'rss.xml'));
-const hasIndexNow = fs.existsSync(path.join(distDir, '5a9d3e21220440169796574a43993cff.txt'));
+const hasIndexNow = fs.existsSync(path.join(distDir, '803ac43f59244be69b68d88f331e7d2c.txt'));
 const hasPagefind = fs.existsSync(path.join(distDir, 'pagefind/pagefind.js'));
 
 const summary = {
